@@ -1,6 +1,6 @@
 {
   "name": "@backchain/design-system",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Shared design system for backchain.ai, dev.krough.org, and the ckrough GitHub profile: core tokens, the backchain and chris-krough themes, and ck-* components for Astro and React.",
   "license": "Apache-2.0",
@@ -23,7 +23,10 @@
     },
     "./assets/*": "./assets/*"
   },
-  "files": ["dist", "src/astro", "src/styles", "fonts", "assets", "tokens"],
+  "bin": {
+    "ds-audit": "./scripts/audit.mjs"
+  },
+  "files": ["dist", "src/astro", "src/styles", "fonts", "assets", "tokens", "scripts"],
   "scripts": {
     "build": "node scripts/build-tokens.mjs && tsup",
     "test": "node --test \"test/**/*.test.mjs\"",

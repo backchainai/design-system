@@ -1,0 +1,14 @@
+{
+  "name": "backchain-design-system",
+  "owner": { "name": "Backchain LLC" },
+  "metadata": {
+    "description": "Claude Code skills that apply the Backchain design system to backchain.ai, dev.krough.org, and the ckrough GitHub profile."
+  },
+  "plugins": [
+    {
+      "name": "design-system",
+      "source": "./",
+      "description": "design-audit checks a site or README against the design tokens; github-profile edits the ckrough GitHub profile within GitHub's limits and the chris-krough theme."
+    }
+  ]
+}

@@ -22,7 +22,7 @@ Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), loade
 Install a tagged release straight from GitHub:
 
 ```bash
-npm install github:backchainai/design-system#v2.0.0
+npm install github:backchainai/design-system#v2.1.0
 ```
 
 Load the brand fonts from Google Fonts by placing the `GoogleFonts` component in `<head>`:
@@ -72,6 +72,7 @@ React consumers import from `@backchain/design-system/react`.
 | `./astro/<Component>.astro` | Astro components |
 | `./react` | React components and their types |
 | `./assets/*` | Brand marks |
+| `ds-audit` (bin) | The design audit, below |
 
 ## Tailwind preset names
 
@@ -88,6 +89,43 @@ The preset only adds utilities; it never replaces a Tailwind default, so `text-s
 | Shadow | `elevation-sm` … `elevation-xl` | `shadow-elevation-md` |
 | Motion | durations `fast`, `default`, `slow`, `xslow`; easings `brand-out`, `brand-in-out` | `duration-default` |
 | Layout | max widths `content`, `layout`; heights `header-sm`, `header-lg`; `touch` min size | `max-w-layout` |
+
+## Checking a site against the system
+
+`ds-audit` checks source files against the tokens of the installed version and prints a markdown report:
+
+```bash
+npx ds-audit --theme backchain          # scans src/ and public/
+npx ds-audit --theme chris-krough README.md assets
+```
+
+| Rule | Fails on |
+|---|---|
+| `hex` | A color literal that is not a palette value |
+| `badge` | A shields.io badge color that is not a palette value |
+| `font` | A font family outside the font tokens (generic fallbacks pass) |
+| `contrast` | A text and background pair on one element under WCAG AA 4.5:1, unless the tokens document it (`--theme` adds semantic names) |
+| `logo` | A logo file that is not a byte-identical copy, under `public/`, of a mark in `assets/logos/` |
+
+It exits 1 on any finding, so a pull-request check can fail on it. Each site runs it as a GitHub Actions job:
+
+```yaml
+- run: npx ds-audit --theme backchain --github
+```
+
+`--github` prints error annotations on the diff and writes the report to the job summary. A `ds-audit-ignore` comment on a line suppresses that line. `ds-audit --help` lists every option.
+
+## Claude Code plugin
+
+This repository is also a Claude Code plugin marketplace. Its `design-system` plugin carries two skills:
+
+- `design-audit` runs `ds-audit` and explains how to fix each finding.
+- `github-profile` edits the ckrough GitHub profile README within GitHub's HTML limits and the `chris-krough` palette.
+
+```text
+/plugin marketplace add backchainai/design-system
+/plugin install design-system@backchain-design-system
+```
 
 ## Changing the system
 
