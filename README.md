@@ -22,7 +22,7 @@ Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), all s
 Install a tagged release straight from GitHub:
 
 ```bash
-npm install github:backchainai/design-system#v1.0.0
+npm install github:backchainai/design-system#v1.0.1
 ```
 
 Import the fonts and one brand stylesheet:
@@ -57,11 +57,27 @@ React consumers import from `@backchain/design-system/react`.
 | `./backchain.css`, `./chris-krough.css` | Core tokens, the theme on `:root`, base element styles, and component styles in one file |
 | `./css/core.css`, `./css/theme-<name>.css`, `./css/themes.css`, `./css/base.css`, `./css/components.css` | The same layers separately; `themes.css` scopes both themes by `[data-brand="<name>"]` |
 | `./fonts.css`, `./fonts/*` | Font faces and files |
-| `./tailwind/<name>` | Tailwind v3 preset with the palette, the theme's semantic colors, and every scale |
+| `./tailwind/<name>` | Tailwind v3 preset: the palette, the theme's semantic colors, and namespaced scales (see below) |
 | `./tokens/<name>.json` | Resolved token values for tooling |
 | `./astro/<Component>.astro` | Astro components |
 | `./react` | React components and their types |
 | `./assets/*` | Brand marks |
+
+## Tailwind preset names
+
+The preset only adds utilities; it never replaces a Tailwind default, so `text-sm`, `leading-relaxed`, and `rounded-md` keep their stock values. A test fails if a key collides with a default.
+
+| Family | Keys | Example utility |
+|---|---|---|
+| Colors | palette (`cream`, `slate`, `coral-deep`, ...) and semantic (`foundation`, `structure`, `muted`, `link`, ...) | `bg-foundation`, `text-coral-deep` |
+| Font family | `brand` (Outfit), `content`, `heading`, `body`, `mono` | `font-content` |
+| Font size | `display`, `h1`–`h4`, each with its line height | `text-h2` |
+| Letter spacing | `brand-tight`, `brand-wide` | `tracking-brand-wide` |
+| Spacing | `space-xs` … `space-3xl` | `py-space-xl` |
+| Radius | `radius-sm`, `radius-md`, `radius-lg`, `pill` | `rounded-radius-sm` |
+| Shadow | `elevation-sm` … `elevation-xl` | `shadow-elevation-md` |
+| Motion | durations `fast`, `default`, `slow`, `xslow`; easings `brand-out`, `brand-in-out` | `duration-default` |
+| Layout | max widths `content`, `layout`; heights `header-sm`, `header-lg`; `touch` min size | `max-w-layout` |
 
 ## Changing the system
 

@@ -42,6 +42,7 @@ const CORE_PREFIX = {
   ease: 'ease',
   z: 'z',
   'max-width': 'max-width',
+  'header-height': 'header-height',
 };
 
 function coreGroup(path) {
@@ -92,30 +93,43 @@ export function renderThemeCss(name, selector) {
   return `${selector} {\n  color-scheme: ${t.colorScheme};\n${body}\n}\n`;
 }
 
-/** Tailwind v3 preset: palette, the theme's semantic colors, and scales. */
+/**
+ * Tailwind v3 preset: palette, the theme's semantic colors, and the scales.
+ * Every key is namespaced so it adds a utility without replacing a Tailwind
+ * default (text-sm, leading-relaxed, rounded-md keep their stock values).
+ * Names follow brand/visual-identity/tailwind_preset.mjs, which both sites use.
+ */
 export function renderTailwindPreset(name) {
   const t = resolveTheme(name);
   const palette = Object.fromEntries(leaves(core.color).map(([[k], v]) => [k, v]));
-  const scale = (path) => Object.fromEntries(leaves(coreGroup(path)).map(([k, v]) => [k.join('-'), v]));
-  const spacing = scale('space');
+  const scale = (path, prefix = '') =>
+    Object.fromEntries(leaves(coreGroup(path)).map(([k, v]) => [`${prefix}${k.join('-')}`, v]));
+  const headingSizes = Object.fromEntries(
+    ['display', 'h1', 'h2', 'h3', 'h4'].map((k) => {
+      const token = core.font.size[k];
+      return [k, [token.$value, { lineHeight: token.$extension.lineHeight }]];
+    }),
+  );
+  const fontStack = (v) => v.split(',').map((s) => s.trim().replace(/'/g, ''));
+  // radius-none and elevation-flat would only restate Tailwind's rounded-none and shadow-none.
+  const without = (obj, key) => Object.fromEntries(Object.entries(obj).filter(([k]) => k !== key));
+  const { 'radius-pill': pill, ...radius } = without(scale('radius', 'radius-'), 'radius-none');
+  const elevation = without(scale('shadow', 'elevation-'), 'elevation-flat');
   const preset = {
     theme: {
       extend: {
         colors: { ...palette, ...t.color },
-        fontFamily: Object.fromEntries(
-          Object.entries(scale('font.family')).map(([k, v]) => [k, v.split(',').map((s) => s.trim().replace(/'/g, ''))]),
-        ),
-        fontSize: scale('font.size'),
-        fontWeight: scale('font.weight'),
-        lineHeight: scale('font.line-height'),
-        letterSpacing: scale('font.letter-spacing'),
-        spacing: { ...spacing, ...Object.fromEntries(Object.entries(spacing).map(([k, v]) => [`space-${k}`, v])) },
-        borderRadius: scale('radius'),
-        boxShadow: scale('shadow'),
+        fontFamily: Object.fromEntries(Object.entries(scale('font.family')).map(([k, v]) => [k, fontStack(v)])),
+        fontSize: headingSizes,
+        letterSpacing: scale('font.letter-spacing', 'brand-'),
+        spacing: scale('space', 'space-'),
+        borderRadius: { ...radius, pill },
+        boxShadow: elevation,
         transitionDuration: scale('duration'),
         transitionTimingFunction: scale('ease'),
         zIndex: scale('z'),
         maxWidth: scale('max-width'),
+        height: scale('header-height', 'header-'),
         minHeight: { touch: core['min-touch-target'].$value },
         minWidth: { touch: core['min-touch-target'].$value },
       },
