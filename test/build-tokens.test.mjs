@@ -23,7 +23,9 @@ const TEXT_PAIRS = [
   ['link', 'foundation'],
   ['link', 'surface'],
   ['link-hover', 'foundation'],
+  ['link-hover', 'surface'],
   ['label-accent', 'foundation'],
+  ['label-accent', 'surface'],
   ['on-accent', 'accent-deep'],
   ['on-accent', 'accent-hover'],
 ];
@@ -32,12 +34,7 @@ const TEXT_PAIRS = [
 // each needs a brand decision. The test fails if one starts passing, so the
 // list cannot go stale.
 const KNOWN_FAILURES = {
-  'chris-krough': [
-    'muted/surface',
-    'link-hover/foundation',
-    'label-accent/foundation',
-    'on-accent/accent-hover',
-  ],
+  'chris-krough': ['on-accent/accent-hover'],
   backchain: ['on-accent/accent-hover'],
 };
 
