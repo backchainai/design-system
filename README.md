@@ -13,7 +13,7 @@ One design system for three surfaces: [backchain.ai](https://backchain.ai), [dev
 Two themes ship:
 
 - **`backchain`**: cream canvas, charcoal headings, gray body text, coral accents.
-- **`chris-krough`**: dark slate canvas, cream text, coral accents. The chromatic inverse of `backchain`: same palette, same fonts, same components.
+- **`chris-krough`**: dark slate canvas, cream text, coral accents. Cards sit on slate-deep, and accent text (link hover, section labels) uses `coral-light` so it meets WCAG AA on the dark canvas. Otherwise the chromatic inverse of `backchain`: same palette, same fonts, same components.
 
 Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), all self-hosted under the SIL Open Font License.
 
@@ -87,13 +87,10 @@ The preset only adds utilities; it never replaces a Tailwind default, so `text-s
 
 ## Known contrast gaps
 
-These pairs come from the brand source and fall below WCAG AA (4.5:1). The tests list them so none goes unnoticed, and fail if one is fixed without updating the list.
+One pair falls below WCAG AA (4.5:1). The tests list it so it does not go unnoticed, and fail if it is fixed without updating the list.
 
 | Theme | Text on background | Ratio | Where it shows |
 |---|---|---|---|
-| `chris-krough` | `link-hover` (deep coral) on `foundation` | 1.92 | Link hover text |
-| `chris-krough` | `label-accent` (deep coral) on `foundation` | 1.92 | Section-label accent text |
-| `chris-krough` | `muted` on `surface` | 3.31 | Secondary text inside cards |
 | both | `on-accent` on `accent-hover` | 3.75 | Primary button text while hovered |
 
 ## What does not belong here

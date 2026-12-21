@@ -7,6 +7,7 @@
     "charcoal": { "$value": "#41423D", "$description": "Backchain headings and primary text." },
     "coral": { "$value": "#E07A5F", "$description": "Decorative accent: bars, markers, outlines. Never text." },
     "coral-deep": { "$value": "#A35945", "$description": "CTA fill; interactive text on light canvases only." },
+    "coral-light": { "$value": "#F0A48C", "$description": "Accent text on dark canvases only: link hover and section labels." },
     "coral-hover": { "$value": "#B8634E", "$description": "CTA hover fill.", "$extension": { "source": "dev-krough-org" } },
     "off-white": { "$value": "#FAFAF8", "$description": "Backchain card surface." },
     "gray": { "$value": "#50636F", "$description": "Backchain body text; Chris Krough card surface." },
