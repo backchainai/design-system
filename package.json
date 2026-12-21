@@ -7,6 +7,7 @@
   "repository": "github:backchainai/design-system",
   "type": "module",
   "sideEffects": ["*.css"],
+  "types": "./dist/react/index.d.ts",
   "exports": {
     "./backchain.css": "./dist/backchain.css",
     "./chris-krough.css": "./dist/chris-krough.css",

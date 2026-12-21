@@ -3,3 +3,8 @@ dist/
 .claude/worktrees/
 .claude/settings.local.json
 .DS_Store
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules

@@ -1,0 +1,7 @@
+{
+  "pkg": "@backchain/design-system",
+  "shape": "package",
+  "buildCmd": "npm run build && node .design-sync/build-css.mjs",
+  "cssEntry": "dist/design-sync.css",
+  "readmeHeader": ".design-sync/conventions.md"
+}

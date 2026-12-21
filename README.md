@@ -15,7 +15,7 @@ Two themes ship:
 - **`backchain`**: cream canvas, charcoal headings, gray body text, coral accents.
 - **`chris-krough`**: dark slate canvas, cream text, coral accents. Cards sit on slate-deep, and accent text (link hover, section labels) uses `coral-light` so it meets WCAG AA on the dark canvas. Otherwise the chromatic inverse of `backchain`: same palette, same fonts, same components.
 
-Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), all self-hosted under the SIL Open Font License.
+Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), loaded from Google Fonts.
 
 ## Using it in a site
 
