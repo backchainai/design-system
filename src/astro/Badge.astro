@@ -1,0 +1,11 @@
+---
+// Design system: Badge — small pill label for tags, statuses, and metadata.
+interface Props {
+  variant?: 'default' | 'accent' | 'outline';
+  class?: string;
+}
+
+const { variant = 'default', class: className = '' } = Astro.props;
+---
+
+<span class:list={['ck-badge', `ck-badge--${variant}`, className]}><slot /></span>

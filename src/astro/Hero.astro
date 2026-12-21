@@ -1,0 +1,37 @@
+---
+// Design system: Hero — canvas-gradient band with a title, coral accent bar,
+// muted subtitle, and an optional primary CTA. Pass `display` for the landing-page
+// display type size (inner-page heroes still scale up at the >=768px breakpoint).
+import AccentBar from './AccentBar.astro';
+import Button from './Button.astro';
+
+interface Props {
+  headline: string;
+  subheadline?: string;
+  display?: boolean;
+  ctaText?: string;
+  ctaLink?: string;
+}
+
+const { headline, subheadline, display = false, ctaText, ctaLink } = Astro.props;
+---
+
+<section class="ck-hero">
+  <div class="ck-hero__inner">
+    <div class="ck-hero__content">
+      <h1 class:list={['ck-hero__title', display && 'ck-hero__title--display']}>
+        {headline}
+      </h1>
+      <AccentBar />
+      {subheadline && <p class="ck-hero__subtitle">{subheadline}</p>}
+      {
+        ctaText && ctaLink && (
+          <Button href={ctaLink} variant="primary">
+            {ctaText}
+          </Button>
+        )
+      }
+    </div>
+  </div>
+  <div class="ck-hero__divider" aria-hidden="true"></div>
+</section>

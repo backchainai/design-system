@@ -1,0 +1,17 @@
+---
+// Design system: SectionLabel — uppercase eyebrow over a coral accent bar.
+import AccentBar from './AccentBar.astro';
+
+interface Props {
+  eyebrow: string;
+  hideBar?: boolean;
+  class?: string;
+}
+
+const { eyebrow, hideBar = false, class: className = '' } = Astro.props;
+---
+
+<div class:list={['ck-section-label', className]}>
+  <span class="ck-section-label__eyebrow">{eyebrow}</span>
+  {!hideBar && <AccentBar />}
+</div>

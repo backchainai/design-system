@@ -1,0 +1,20 @@
+---
+// Design system: StatGrid — responsive auto-fit grid of Stat cards.
+import Stat from './Stat.astro';
+
+interface StatItem {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  stats: StatItem[];
+  class?: string;
+}
+
+const { stats, class: className = '' } = Astro.props;
+---
+
+<div class:list={['ck-stat-grid', className]}>
+  {stats.map((stat) => <Stat value={stat.value} label={stat.label} />)}
+</div>

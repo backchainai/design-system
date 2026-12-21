@@ -1,0 +1,30 @@
+{
+  "$description": "Backchain business brand: cream canvas, charcoal headings, gray body text, coral accents.",
+  "color-scheme": "light",
+  "color": {
+    "foundation": { "$value": "{color.cream}", "$description": "Page canvas." },
+    "foundation-deep": { "$value": "{color.off-white}", "$description": "Footer and alternating sections." },
+    "surface": { "$value": "{color.off-white}", "$description": "Card surface." },
+    "surface-light": { "$value": "{color.off-white}", "$description": "Card hover surface." },
+    "structure": { "$value": "{color.charcoal}", "$description": "Headings and primary text." },
+    "muted": { "$value": "{color.gray}", "$description": "Body and secondary text." },
+    "accent": { "$value": "{color.coral}", "$description": "Decorative accent: bars, markers, outlines. Never text." },
+    "accent-deep": { "$value": "{color.coral-deep}", "$description": "CTA fill." },
+    "accent-hover": { "$value": "{color.coral-hover}", "$description": "CTA hover fill." },
+    "on-accent": { "$value": "{color.cream}", "$description": "Text on a CTA fill." },
+    "link": { "$value": "{color.charcoal}", "$description": "Link and ghost-button text." },
+    "link-hover": { "$value": "{color.coral-deep}", "$description": "Link hover text." },
+    "label-accent": { "$value": "{color.coral-deep}", "$description": "Eyebrow and section-label accent text." },
+    "border": { "$value": "{color.gray}", "$description": "Solid dividers and bordered cards." },
+    "border-subtle": { "$value": "{color.charcoal}/0.1", "$description": "Hairline card border." },
+    "border-hover": { "$value": "{color.charcoal}/0.2", "$description": "Hairline card border on hover." },
+    "control-border": { "$value": "{color.charcoal}/0.3", "$description": "Outlined button border." },
+    "control-border-hover": { "$value": "{color.charcoal}/0.5", "$description": "Outlined button border on hover." },
+    "line": { "$value": "{color.gray}/0.4", "$description": "Badge border, timeline rail, hero divider." },
+    "line-subtle": { "$value": "{color.gray}/0.3", "$description": "Hero wash, featured-card ring, header rule." },
+    "header": { "$value": "{color.cream}/0.95", "$description": "Sticky header background." },
+    "marker": { "$value": "{color.gray}/0.6", "$description": "Timeline dot." },
+    "marker-ring": { "$value": "{color.gray}/0.2", "$description": "Timeline dot ring." },
+    "accent-ring": { "$value": "{color.coral-deep}/0.2", "$description": "Current timeline dot ring." }
+  }
+}

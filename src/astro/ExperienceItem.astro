@@ -1,0 +1,77 @@
+---
+// Design system: ExperienceItem — timeline entry with a coral-or-muted dot, a
+// connecting line (hidden on the last item), company/dates head, role, and a
+// coral-bulleted list of outcomes. Optional `badges` render as small outline
+// pills beside the company name (e.g. acquired, IPO, F500).
+import StyledList from './StyledList.astro';
+import Badge from './Badge.astro';
+
+interface Props {
+  company: string;
+  role: string;
+  dates: string;
+  outcomes?: string[];
+  badges?: string[];
+  current?: boolean;
+  isLast?: boolean;
+}
+
+const {
+  company,
+  role,
+  dates,
+  outcomes = [],
+  badges = [],
+  current = false,
+  isLast = false,
+} = Astro.props;
+---
+
+<div class="ck-experience-item">
+  <span
+    class:list={['ck-experience-item__dot', current && 'ck-experience-item__dot--current']}
+    aria-hidden="true"></span>
+  {!isLast && <span class="ck-experience-item__line" aria-hidden="true" />}
+
+  <div class="ck-experience-item__head">
+    <div class="ck-experience-item__title-row">
+      <h3 class="ck-experience-item__company">{company}</h3>
+      {
+        badges.length > 0 && (
+          <span class="ck-experience-item__badges">
+            {badges.map((label) => (
+              <Badge variant="outline">{label}</Badge>
+            ))}
+          </span>
+        )
+      }
+    </div>
+    <span class="ck-experience-item__dates">{dates}</span>
+  </div>
+
+  <p class="ck-experience-item__role">{role}</p>
+
+  {
+    outcomes.length > 0 && (
+      <div style="margin-top: var(--space-sm)">
+        <StyledList items={outcomes} />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  /* Company name + badges share a baseline row; badges wrap below on narrow
+     viewports. The head itself stays a vertical stack (title row, then dates). */
+  .ck-experience-item__title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  .ck-experience-item__badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+</style>
