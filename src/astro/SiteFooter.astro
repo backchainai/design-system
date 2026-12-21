@@ -1,0 +1,57 @@
+---
+// Design system: SiteFooter — deep canvas band with the wordmark, an optional
+// tagline, external links (muted, link-hover on hover), and a centered
+// copyright line. Each link may carry an inline SVG icon via `icon` (24px
+// path data) or render as its text label.
+interface FooterLink {
+  label: string;
+  href: string;
+  /** SVG path data for a 24x24 icon; the label becomes its aria-label. */
+  icon?: string;
+}
+
+interface Props {
+  brand: string;
+  tagline?: string;
+  links?: FooterLink[];
+  /** Name in the copyright line; defaults to `brand`. */
+  owner?: string;
+  class?: string;
+}
+
+const { brand, tagline, links = [], owner = brand, class: className = '' } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class:list={['ck-site-footer', className]}>
+  <div class="ck-site-footer__inner">
+    <div class="ck-site-footer__top">
+      <div>
+        <p class="ck-site-footer__name">{brand}</p>
+        {tagline && <p class="ck-site-footer__tagline">{tagline}</p>}
+      </div>
+
+      {
+        links.length > 0 && (
+          <div class="ck-site-footer__social">
+            {links.map((link) =>
+              link.icon ? (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+                  <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={link.icon} />
+                  </svg>
+                </a>
+              ) : (
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ),
+            )}
+          </div>
+        )
+      }
+    </div>
+
+    <p class="ck-site-footer__copyright">&copy; {currentYear} {owner}. All rights reserved.</p>
+  </div>
+</footer>

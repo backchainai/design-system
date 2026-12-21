@@ -1,0 +1,16 @@
+---
+// Design system: Card — flat content container (gray surface + hairline border).
+// default (flat), elevated (border lift on hover), bordered (solid gray border).
+interface Props {
+  variant?: 'default' | 'elevated' | 'bordered';
+  class?: string;
+}
+
+const { variant = 'default', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['ck-card', variant !== 'default' && `ck-card--${variant}`, className]}
+>
+  <slot />
+</div>

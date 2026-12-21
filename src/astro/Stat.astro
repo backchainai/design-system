@@ -1,0 +1,15 @@
+---
+// Design system: Stat — metric card with a coral top bar, a large figure, and a muted label.
+interface Props {
+  value: string;
+  label: string;
+  class?: string;
+}
+
+const { value, label, class: className = '' } = Astro.props;
+---
+
+<div class:list={['ck-stat', className]}>
+  <div class="ck-stat__value">{value}</div>
+  <div class="ck-stat__label">{label}</div>
+</div>

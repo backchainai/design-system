@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository.
+
+## What this is
+
+`@backchain/design-system`: the one design system behind backchain.ai (`backchainai/backchain-ai`), dev.krough.org (`ckrough/dev-krough-org`), and the ckrough GitHub profile (`ckrough/ckrough`). Owned by Backchain LLC, public, Apache-2.0. The sites install it from GitHub at a release tag; they never copy token values.
+
+## Layout
+
+- `tokens/core.json`: palette and every scale. DTCG-style leaves (`{"$value": ...}`). Palette values must match `~/Documents/professional/brand/visual-identity/design_tokens.json`; entries tagged `"$extension": {"source": "dev-krough-org"}` were added from the dark component library dev.krough.org shipped.
+- `tokens/themes/{backchain,chris-krough}.json`: semantic color names. Values are aliases, `{color.name}` or `{color.name}/0.1` for alpha. Both themes define the same names.
+- `scripts/build-tokens.mjs`: Node built-ins only. Writes `dist/` (CSS layers, one bundle per brand, Tailwind v3 presets, resolved JSON). `tsup` then builds `dist/react/`.
+- `src/styles/components.css`: `ck-*` component styles. Only `var(--*)` references, never a literal color.
+- `src/astro/`, `src/react/`: markup over the same `ck-*` classes. Keep the two in step: a prop or variant added to one goes in the other. Astro components ship as source (`./astro/*` export) and must not rely on Tailwind classes, since consuming sites only scan their own `src/`.
+- `fonts/`: Inter and JetBrains Mono (latin woff2), Outfit (ttf). OFL licenses beside them.
+- `assets/logos/`: Backchain marks copied from `~/Documents/professional/brand/assets/backchain/` (light, dark, knockout). Never recolor or redraw a mark.
+
+## Rules
+
+- **Public repository.** Brand strategy never lands here: `brand_foundation.md`, `audience_strategy.md`, the voice guides, logo briefs, positioning notes.
+- **Contrast.** `test/build-tokens.test.mjs` lists every text pair and the known WCAG AA failures. A token change that alters a pair's pass/fail state must update that list and the README's "Known contrast gaps" table in the same commit.
+- **Releases.** Bump `version` in `package.json`, merge, then tag `vX.Y.Z` on `main`. Sites move to a new tag through Dependabot pull requests.
+- **Voice.** README and docs here are Backchain-owned, so they follow `~/Documents/professional/brand/voice/business_voice-guide.md`.
+
+## Commands
+
+```bash
+npm install --cache "$TMPDIR/npm-cache"   # the sandbox cannot write ~/.npm; install also runs the build
+npm test
+npm run typecheck
+npm run build
+```
+
+`npm install` needs `registry.npmjs.org` in the command's allowed domains.
+
+## Issue tracker
+
+GitHub Issues on `backchainai/design-system`, with native issue types. Epic: #1 (unify brand surfaces on one design system). The dev.krough.org re-theme is `ckrough/dev-krough-org#25`, a child of #1.

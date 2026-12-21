@@ -1,0 +1,13 @@
+---
+// Design system: AccentBar — the coral horizontal rule beneath headings/heroes.
+interface Props {
+  width?: 'default' | 'wide';
+  class?: string;
+}
+
+const { width = 'default', class: className = '' } = Astro.props;
+---
+
+<span
+  class:list={['ck-accent-bar', width === 'wide' && 'ck-accent-bar--wide', className]}
+  aria-hidden="true"></span>

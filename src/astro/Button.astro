@@ -1,0 +1,35 @@
+---
+// Design system: Button — primary (coral-deep CTA), secondary (outlined), ghost (text).
+// Renders an <a> when href is set, otherwise a <button>.
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string;
+  target?: string;
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  href,
+  target,
+  rel,
+  type = 'button',
+  class: className = '',
+} = Astro.props;
+
+const classes = ['ck-btn', `ck-btn--${variant}`, className];
+---
+
+{
+  href ? (
+    <a href={href} target={target} rel={rel} class:list={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes}>
+      <slot />
+    </button>
+  )
+}

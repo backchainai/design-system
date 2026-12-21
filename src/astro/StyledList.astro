@@ -1,0 +1,26 @@
+---
+// Design system: StyledList — unordered list with coral bullet markers and muted text.
+// Pass `items` (strings; inline HTML such as links is allowed) for simple lists,
+// or omit `items` and provide <li class="ck-list__item"> children via the slot.
+interface Props {
+  items?: string[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<ul class:list={['ck-list', className]}>
+  {
+    items ? (
+      items.map((item) => (
+        <li class="ck-list__item">
+          <span class="ck-list__marker" aria-hidden="true">•</span>
+          <span set:html={item} />
+        </li>
+      ))
+    ) : (
+      <slot />
+    )
+  }
+</ul>

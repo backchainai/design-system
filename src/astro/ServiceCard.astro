@@ -1,0 +1,23 @@
+---
+// Design system: ServiceCard — flat card with a coral left border, an h3 title,
+// a description, and an optional bulleted list of inclusions. Extra content
+// (e.g. a CTA or links) can be passed via the default slot.
+import StyledList from './StyledList.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  items?: string[];
+}
+
+const { title, description, items } = Astro.props;
+---
+
+<div class="ck-card ck-service-card">
+  <div class="ck-service-card__body">
+    <h3 class="ck-service-card__title">{title}</h3>
+    {description && <p class="ck-service-card__description" set:html={description} />}
+    {items && items.length > 0 && <StyledList items={items} />}
+    <slot />
+  </div>
+</div>
