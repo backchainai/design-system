@@ -171,3 +171,24 @@ test('brand bundle combines core, theme, base, and component CSS in cascade orde
   assert.ok(order.every((i) => i >= 0), `missing a layer: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
+
+const fontsCss = readFileSync(new URL('../fonts/fonts.css', import.meta.url), 'utf8');
+const googleFontsAstro = readFileSync(new URL('../src/astro/GoogleFonts.astro', import.meta.url), 'utf8');
+const googleUrl = (src) => src.match(/https:\/\/fonts\.googleapis\.com\/css2\?[^'"\s)]+/)?.[0];
+
+test('fonts.css and GoogleFonts.astro request the same Google Fonts URL', () => {
+  assert.ok(googleUrl(fontsCss), 'fonts.css has no Google Fonts URL');
+  assert.equal(googleUrl(googleFontsAstro), googleUrl(fontsCss));
+});
+
+test('every font family token is requested from Google Fonts', () => {
+  const core = JSON.parse(readFileSync(new URL('../tokens/core.json', import.meta.url), 'utf8'));
+  const requested = new URLSearchParams(googleUrl(fontsCss).split('?')[1])
+    .getAll('family')
+    .map((f) => f.split(':')[0]);
+  const families = new Set(
+    Object.values(core.font.family).map((t) => t.$value.split(',')[0].trim().replace(/'/g, '')),
+  );
+  for (const family of families) assert.ok(requested.includes(family), `${family} is not requested`);
+});
+

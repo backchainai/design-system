@@ -1,0 +1,12 @@
+---
+// Design system: GoogleFonts — loads the brand fonts from Google Fonts.
+// Place it inside <head>: Inter (body and headings), Outfit (wordmark and
+// logo only), JetBrains Mono (code), all variable, display=swap.
+// The URL must match fonts/fonts.css (checked by the tests).
+const href =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=Outfit:wght@100..900&display=swap';
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href={href} />
