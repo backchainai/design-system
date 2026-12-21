@@ -8,35 +8,11 @@ import {
   renderThemeCss,
   renderTailwindPreset,
   contrastRatio,
+  TEXT_PAIRS,
+  KNOWN_CONTRAST_FAILURES as KNOWN_FAILURES,
 } from '../scripts/build-tokens.mjs';
 
 const componentsCss = readFileSync(new URL('../src/styles/components.css', import.meta.url), 'utf8');
-
-// Text/background pairs every theme must render. Each entry: [text, background].
-const TEXT_PAIRS = [
-  ['structure', 'foundation'],
-  ['structure', 'foundation-deep'],
-  ['structure', 'surface'],
-  ['muted', 'foundation'],
-  ['muted', 'foundation-deep'],
-  ['muted', 'surface'],
-  ['link', 'foundation'],
-  ['link', 'surface'],
-  ['link-hover', 'foundation'],
-  ['link-hover', 'surface'],
-  ['label-accent', 'foundation'],
-  ['label-accent', 'surface'],
-  ['on-accent', 'accent-deep'],
-  ['on-accent', 'accent-hover'],
-];
-
-// Pairs the brand source defines that fail WCAG AA (4.5:1). Kept, not hidden:
-// each needs a brand decision. The test fails if one starts passing, so the
-// list cannot go stale.
-const KNOWN_FAILURES = {
-  'chris-krough': ['on-accent/accent-hover'],
-  backchain: ['on-accent/accent-hover'],
-};
 
 test('core CSS carries the palette from the brand token file', () => {
   const css = renderCoreCss();

@@ -15,6 +15,33 @@ const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 
 export const THEMES = ['backchain', 'chris-krough'];
 
+// Text/background pairs every theme must render. Each entry: [text, background].
+// The tests hold every theme to these; ds-audit (scripts/audit.mjs) accepts them.
+export const TEXT_PAIRS = [
+  ['structure', 'foundation'],
+  ['structure', 'foundation-deep'],
+  ['structure', 'surface'],
+  ['muted', 'foundation'],
+  ['muted', 'foundation-deep'],
+  ['muted', 'surface'],
+  ['link', 'foundation'],
+  ['link', 'surface'],
+  ['link-hover', 'foundation'],
+  ['link-hover', 'surface'],
+  ['label-accent', 'foundation'],
+  ['label-accent', 'surface'],
+  ['on-accent', 'accent-deep'],
+  ['on-accent', 'accent-hover'],
+];
+
+// Pairs the brand source defines that fail WCAG AA (4.5:1). Kept, not hidden:
+// each needs a brand decision. The tests fail if one starts passing, so the
+// list cannot go stale.
+export const KNOWN_CONTRAST_FAILURES = {
+  'chris-krough': ['on-accent/accent-hover'],
+  backchain: ['on-accent/accent-hover'],
+};
+
 const core = readJson('tokens/core.json');
 
 /** Flatten a token group into [path, value] pairs, skipping $-keys. */
