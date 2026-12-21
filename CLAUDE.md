@@ -14,13 +14,17 @@ Guidance for Claude Code in this repository.
 - `src/styles/components.css`: `ck-*` component styles. Only `var(--*)` references, never a literal color.
 - `src/astro/`, `src/react/`: markup over the same `ck-*` classes. Keep the two in step: a prop or variant added to one goes in the other. Astro components ship as source (`./astro/*` export) and must not rely on Tailwind classes, since consuming sites only scan their own `src/`.
 - Fonts come from Google Fonts, never from files in this repository. `src/astro/GoogleFonts.astro` emits the preconnects and stylesheet link for sites' `<head>`; `fonts/fonts.css` is the same URL as one `@import`, for pages that link it directly (React previews). The tests hold the two URLs equal and require every `font.family` token to be requested.
+- `.design-sync/`: state for `/design-sync`. `artifact.json` names the target, `config.json` the build, `build-css.mjs` the stylesheet it publishes, `conventions.md` the usage notes shown on the artifact, `previews/` the hand-written component cards, and `NOTES.md` the quirks, including why `package.json` carries a top-level `types` field. `.design-sync/.cache/` and `.ds-sync/` are local scratch and gitignored.
 - `assets/logos/`: Backchain marks copied from `~/Documents/professional/brand/assets/backchain/` (light, dark, knockout). Never recolor or redraw a mark.
 
-## Rules
+## Claude design system
+
+This repository is the source of the **Backchain Design System** artifact on claude.ai (https://claude.ai/artifact/4KD38qyyRGeNmkkgBp1cr7, slug `1ad638c7-4434-4fd2-b584-47cdefae5b7c`). One artifact carries both themes: `backchain` is the default, and `chris-krough` applies with `data-theme="chris-krough"` on `<html>`. Design work for either surface starts from it. The artifact is generated, so its page is read-only: change this repository, then run `/design-sync` from its root. `/design-sync` is a built-in Claude Code command that only the operator can start; it runs the sandbox-off steps `NOTES.md` lists. The "Chris Krough Design System" artifact and the pinned September "Backchain Design System" are one-time exports from 2026-09-20 and are not synced.
+
 
 - **Public repository.** Brand strategy never lands here: `brand_foundation.md`, `audience_strategy.md`, the voice guides, logo briefs, positioning notes.
 - **Contrast.** `test/build-tokens.test.mjs` lists every text pair and the known WCAG AA failures. A token change that alters a pair's pass/fail state must update that list and the README's "Known contrast gaps" table in the same commit.
-- **Releases.** Bump `version` in `package.json`, merge, then tag `vX.Y.Z` on `main`. Sites move to a new tag through Dependabot pull requests.
+- **Releases.** Bump `version` in `package.json`, merge, then tag `vX.Y.Z` on `main`. Sites move to a new tag through Dependabot pull requests. After a release that changes tokens, components, or fonts, run `/design-sync` so the artifact matches.
 - **Voice.** README and docs here are Backchain-owned, so they follow `~/Documents/professional/brand/voice/business_voice-guide.md`.
 
 ## Commands
