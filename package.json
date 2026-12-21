@@ -1,6 +1,6 @@
 {
   "name": "@backchain/design-system",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "private": true,
   "description": "Shared design system for backchain.ai, dev.krough.org, and the ckrough GitHub profile: core tokens, the backchain and chris-krough themes, and ck-* components for Astro and React.",
   "license": "Apache-2.0",
@@ -12,7 +12,6 @@
     "./chris-krough.css": "./dist/chris-krough.css",
     "./css/*": "./dist/css/*",
     "./fonts.css": "./fonts/fonts.css",
-    "./fonts/*": "./fonts/*",
     "./tailwind/backchain": "./dist/tailwind/preset-backchain.mjs",
     "./tailwind/chris-krough": "./dist/tailwind/preset-chris-krough.mjs",
     "./tokens/*": "./dist/tokens/*",

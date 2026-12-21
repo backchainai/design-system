@@ -22,13 +22,23 @@ Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), all s
 Install a tagged release straight from GitHub:
 
 ```bash
-npm install github:backchainai/design-system#v1.0.1
+npm install github:backchainai/design-system#v2.0.0
 ```
 
-Import the fonts and one brand stylesheet:
+Load the brand fonts from Google Fonts by placing the `GoogleFonts` component in `<head>`:
+
+```astro
+---
+import GoogleFonts from '@backchain/design-system/astro/GoogleFonts.astro';
+---
+<head>
+  <GoogleFonts />
+</head>
+```
+
+Import one brand stylesheet:
 
 ```css
-@import '@backchain/design-system/fonts.css';
 @import '@backchain/design-system/chris-krough.css';
 ```
 
@@ -56,7 +66,7 @@ React consumers import from `@backchain/design-system/react`.
 |---|---|
 | `./backchain.css`, `./chris-krough.css` | Core tokens, the theme on `:root`, base element styles, and component styles in one file |
 | `./css/core.css`, `./css/theme-<name>.css`, `./css/themes.css`, `./css/base.css`, `./css/components.css` | The same layers separately; `themes.css` scopes both themes by `[data-brand="<name>"]` |
-| `./fonts.css`, `./fonts/*` | Font faces and files |
+| `./fonts.css` | One `@import` of the Google Fonts stylesheet, for a page that links it directly, such as a design preview. Do not bundle it into a site stylesheet: browsers ignore an `@import` that follows other rules. |
 | `./tailwind/<name>` | Tailwind v3 preset: the palette, the theme's semantic colors, and namespaced scales (see below) |
 | `./tokens/<name>.json` | Resolved token values for tooling |
 | `./astro/<Component>.astro` | Astro components |
@@ -112,4 +122,4 @@ Apache License 2.0. See [LICENSE](LICENSE) for the full text.
 
 Copyright (C) 2026 Backchain LLC
 
-The fonts in `fonts/` are third-party works under the SIL Open Font License; see the `OFL-*.txt` files beside them. The brand marks in `assets/` are trademarks of Backchain LLC; per section 6 of the license, it grants no rights to use them.
+Inter, Outfit, and JetBrains Mono are served by Google Fonts under the SIL Open Font License; this repository does not redistribute them. The brand marks in `assets/` are trademarks of Backchain LLC; per section 6 of the license, it grants no rights to use them.

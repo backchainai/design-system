@@ -13,7 +13,7 @@ Guidance for Claude Code in this repository.
 - `scripts/build-tokens.mjs`: Node built-ins only. Writes `dist/` (CSS layers, one bundle per brand, Tailwind v3 presets, resolved JSON). `tsup` then builds `dist/react/`.
 - `src/styles/components.css`: `ck-*` component styles. Only `var(--*)` references, never a literal color.
 - `src/astro/`, `src/react/`: markup over the same `ck-*` classes. Keep the two in step: a prop or variant added to one goes in the other. Astro components ship as source (`./astro/*` export) and must not rely on Tailwind classes, since consuming sites only scan their own `src/`.
-- `fonts/`: Inter and JetBrains Mono (latin woff2), Outfit (ttf). OFL licenses beside them.
+- Fonts come from Google Fonts, never from files in this repository. `src/astro/GoogleFonts.astro` emits the preconnects and stylesheet link for sites' `<head>`; `fonts/fonts.css` is the same URL as one `@import`, for pages that link it directly (React previews). The tests hold the two URLs equal and require every `font.family` token to be requested.
 - `assets/logos/`: Backchain marks copied from `~/Documents/professional/brand/assets/backchain/` (light, dark, knockout). Never recolor or redraw a mark.
 
 ## Rules
