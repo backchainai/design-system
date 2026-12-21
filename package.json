@@ -26,7 +26,7 @@
   "files": ["dist", "src/astro", "src/styles", "fonts", "assets", "tokens"],
   "scripts": {
     "build": "node scripts/build-tokens.mjs && tsup",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.mjs\"",
     "typecheck": "tsc",
     "prepare": "npm run build"
   },
@@ -47,6 +47,6 @@
     "typescript": "^6.0.2"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }
