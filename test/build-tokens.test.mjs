@@ -75,6 +75,17 @@ test('component CSS holds no literal colors', () => {
   assert.deepEqual(literals, []);
 });
 
+// List bullets are decorative glyphs, held to the 3:1 non-text threshold.
+const ACCENT_GLYPH_SELECTORS = ['.ck-list__marker'];
+
+test('component CSS never colors text with the decorative accent', () => {
+  const offenders = [...componentsCss.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+    .filter(([, , body]) => /(?<![-\w])color:\s*var\(--color-accent\)/.test(body))
+    .map(([, selector]) => selector.trim())
+    .filter((selector) => !ACCENT_GLYPH_SELECTORS.includes(selector));
+  assert.deepEqual(offenders, []);
+});
+
 test('theme CSS scopes to the selector it is given', () => {
   const css = renderThemeCss('backchain', '[data-brand="backchain"]');
   assert.match(css, /^\[data-brand="backchain"\] \{/m);
