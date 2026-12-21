@@ -278,7 +278,7 @@ export function audit(paths, { theme, cwd = process.cwd() } = {}) {
 
 // ---------------------------------------------------------------- output
 
-const cell = (s) => String(s).replace(/\|/g, '\\|');
+const cell = (s) => String(s).replace(/[\r\n]+/g, ' ').replace(/\|/g, '\\|').replace(/</g, '&lt;');
 
 export function toMarkdown(findings, { theme } = {}) {
   const head = `# ds-audit\n\nChecked against @backchain/design-system ${VERSION}${theme ? `, ${theme} theme` : ''}.\n\n`;
@@ -287,7 +287,12 @@ export function toMarkdown(findings, { theme } = {}) {
   return `${head}## Findings\n\n| File | Line | Rule | Message |\n|---|---|---|---|\n${rows.join('\n')}\n\n${findings.length} finding${findings.length === 1 ? '' : 's'}.\n`;
 }
 
-const annotate = (f) => `::error file=${f.file},line=${f.line},col=${f.col},title=ds-audit ${f.rule}::${f.message}`;
+// Escape as @actions/core does: messages carry text from scanned files, and an
+// unescaped newline would let that text issue its own workflow commands.
+const escData = (v) => String(v).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+const escProp = (v) => escData(v).replace(/:/g, '%3A').replace(/,/g, '%2C');
+const annotate = (f) =>
+  `::error file=${escProp(f.file)},line=${f.line},col=${f.col},title=${escProp(`ds-audit ${f.rule}`)}::${escData(f.message)}`;
 
 function main(argv) {
   const opts = { theme: undefined, github: false };

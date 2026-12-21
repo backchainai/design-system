@@ -106,7 +106,7 @@ test('CLI: exit 1 with findings on stdout, 0 when clean, 2 on bad usage', () => 
   const run = (args, input) => spawnSync(process.execPath, [CLI, ...args], { input, encoding: 'utf8' });
   const bad = run(['-'], 'a { color: #123456; }');
   assert.equal(bad.status, 1);
-  assert.match(bad.stdout, /<stdin> \| 1 \| hex/);
+  assert.match(bad.stdout, /&lt;stdin> \| 1 \| hex/);
   const ok = run(['-'], 'a { color: #F5F0E8; }');
   assert.equal(ok.status, 0);
   assert.match(ok.stdout, /No findings\./);
@@ -125,4 +125,12 @@ test('CLI --github prints annotations and keeps the report off stdout', () => {
 test('the plugin version matches the package version', () => {
   const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
   assert.equal(read('../.claude-plugin/plugin.json').version, read('../package.json').version);
+});
+
+test('CLI --github escapes annotation values so file text cannot inject workflow commands', () => {
+  const input = '<text font-family="Evil\n::warning::pwned">x</text>';
+  const r = spawnSync(process.execPath, [CLI, '--github', '-'], { input, encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } });
+  const lines = r.stdout.trim().split('\n');
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /^::error file=<stdin>,line=1,col=7,title=ds-audit font::font family "Evil%0A::warning::pwned" is not a font token$/);
 });
