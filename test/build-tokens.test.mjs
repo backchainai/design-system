@@ -95,15 +95,65 @@ for (const theme of THEMES) {
   });
 }
 
+const loadPreset = async (name) => {
+  const mod = await import(`data:text/javascript,${encodeURIComponent(renderTailwindPreset(name))}`);
+  return mod.default.theme.extend;
+};
+
 test('Tailwind preset exposes palette and theme colors as literal values', async () => {
-  const src = renderTailwindPreset('chris-krough');
-  const mod = await import(`data:text/javascript,${encodeURIComponent(src)}`);
-  const colors = mod.default.theme.extend.colors;
-  assert.equal(colors.cream, '#F5F0E8');
-  assert.equal(colors.foundation, '#2F455B');
-  assert.equal(colors['border-subtle'], 'rgba(245, 240, 232, 0.1)');
-  assert.equal(mod.default.theme.extend.spacing['space-md'], '1.5rem');
-  assert.equal(mod.default.theme.extend.spacing.md, '1.5rem');
+  const ext = await loadPreset('chris-krough');
+  assert.equal(ext.colors.cream, '#F5F0E8');
+  assert.equal(ext.colors.foundation, '#2F455B');
+  assert.equal(ext.colors['border-subtle'], 'rgba(245, 240, 232, 0.1)');
+});
+
+// Tailwind v3 default keys per theme family. A preset key that reuses one
+// silently changes an existing utility (text-sm, leading-relaxed, rounded-md).
+const TAILWIND_DEFAULT_KEYS = {
+  fontSize: ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl', '8xl', '9xl'],
+  lineHeight: ['3', '4', '5', '6', '7', '8', '9', '10', 'none', 'tight', 'snug', 'normal', 'relaxed', 'loose'],
+  letterSpacing: ['tighter', 'tight', 'normal', 'wide', 'wider', 'widest'],
+  borderRadius: ['none', 'sm', 'DEFAULT', 'md', 'lg', 'xl', '2xl', '3xl', 'full'],
+  boxShadow: ['sm', 'DEFAULT', 'md', 'lg', 'xl', '2xl', 'inner', 'none'],
+  fontWeight: ['thin', 'extralight', 'light', 'normal', 'medium', 'semibold', 'bold', 'extrabold', 'black'],
+  spacing: ['px', '0', '0.5', '1', '1.5', '2', '2.5', '3', '3.5', '4', '5', '6', '7', '8', '9', '10', '11', '12', '14', '16', '20', '24', '28', '32', '36', '40', '44', '48', '52', '56', '60', '64', '72', '80', '96'],
+  maxWidth: ['none', '0', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl', 'full', 'min', 'max', 'fit', 'prose'],
+  height: ['auto', 'px', 'full', 'screen', 'svh', 'lvh', 'dvh', 'min', 'max', 'fit'],
+  zIndex: ['0', '10', '20', '30', '40', '50', 'auto'],
+  transitionDuration: ['0', '75', '100', '150', '200', '300', '500', '700', '1000', 'DEFAULT'],
+  transitionTimingFunction: ['DEFAULT', 'linear', 'in', 'out', 'in-out'],
+};
+
+for (const theme of THEMES) {
+  test(`${theme}: Tailwind preset adds keys without overriding Tailwind defaults`, async () => {
+    const ext = await loadPreset(theme);
+    const collisions = Object.entries(TAILWIND_DEFAULT_KEYS).flatMap(([family, defaults]) =>
+      Object.keys(ext[family] ?? {})
+        .filter((k) => defaults.includes(k))
+        .map((k) => `${family}.${k}`),
+    );
+    assert.deepEqual(collisions, []);
+  });
+}
+
+test('Tailwind preset uses the brand preset names that both sites consume', async () => {
+  const ext = await loadPreset('backchain');
+  assert.deepEqual(ext.fontSize.display, ['clamp(2.25rem, 1.5rem + 3.75vw, 3.75rem)', { lineHeight: '1.1' }]);
+  assert.deepEqual(ext.fontSize.h2, ['clamp(1.5rem, 1.25rem + 1.25vw, 2rem)', { lineHeight: '1.25' }]);
+  assert.deepEqual(ext.fontSize.h4, ['clamp(1.125rem, 1.0625rem + 0.3125vw, 1.25rem)', { lineHeight: '1.4' }]);
+  assert.equal(ext.spacing['space-md'], '1.5rem');
+  assert.equal(ext.borderRadius['radius-md'], '4px');
+  assert.equal(ext.borderRadius.pill, '9999px');
+  assert.equal(ext.boxShadow['elevation-md'], '0 2px 8px rgba(47, 69, 91, 0.08), 0 1px 2px rgba(47, 69, 91, 0.04)');
+  assert.equal(ext.letterSpacing['brand-tight'], '-0.02em');
+  assert.equal(ext.letterSpacing['brand-wide'], '0.05em');
+  assert.deepEqual(ext.fontFamily.content, ['Inter', 'system-ui', 'sans-serif']);
+  assert.deepEqual(ext.fontFamily.brand, ['Outfit', 'system-ui', 'sans-serif']);
+  assert.equal(ext.height['header-sm'], '6rem');
+  assert.equal(ext.height['header-lg'], '7rem');
+  assert.equal(ext.maxWidth.layout, '72rem');
+  assert.equal(ext.minHeight.touch, '48px');
+  assert.equal(ext.transitionDuration.default, '200ms');
 });
 
 test('brand bundle combines core, theme, base, and component CSS in cascade order', async () => {
