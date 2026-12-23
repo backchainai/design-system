@@ -1,5 +1,5 @@
 {
-  "$description": "Chris Krough personal brand: dark slate canvas, cream text, coral accents. The chromatic inverse of backchain.",
+  "$description": "Chris Krough personal brand: dark slate canvas, cream text, coral accents.",
   "color-scheme": "dark",
   "color": {
     "foundation": { "$value": "{color.slate}", "$description": "Page canvas." },
@@ -15,6 +15,7 @@
     "link": { "$value": "{color.cream}", "$description": "Link and ghost-button text." },
     "link-hover": { "$value": "{color.coral-light}", "$description": "Link hover text." },
     "label-accent": { "$value": "{color.coral-light}", "$description": "Eyebrow and section-label accent text." },
+    "error-text": { "$value": "{color.coral-light}", "$description": "Error messages and invalid-field borders." },
     "border": { "$value": "{color.gray}", "$description": "Solid dividers and bordered cards." },
     "border-subtle": { "$value": "{color.cream}/0.1", "$description": "Hairline card border." },
     "border-hover": { "$value": "{color.cream}/0.2", "$description": "Hairline card border on hover." },

@@ -30,6 +30,8 @@ export const TEXT_PAIRS = [
   ['link-hover', 'surface'],
   ['label-accent', 'foundation'],
   ['label-accent', 'surface'],
+  ['error-text', 'foundation'],
+  ['error-text', 'surface'],
   ['on-accent', 'accent-deep'],
   ['on-accent', 'accent-hover'],
 ];
