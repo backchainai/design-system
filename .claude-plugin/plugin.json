@@ -1,6 +1,6 @@
 {
   "name": "design-system",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "design-audit checks a site or README against the @backchain/design-system tokens; github-profile edits the ckrough GitHub profile within GitHub's limits and the chris-krough theme.",
   "author": { "name": "Backchain LLC" },
   "repository": "https://github.com/backchainai/design-system",

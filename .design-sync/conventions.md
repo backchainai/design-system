@@ -4,10 +4,10 @@
 
 The stylesheet carries two themes over the same `ck-*` components:
 
-- `backchain` (default, on `:root`): cream canvas, charcoal text, coral accents. Use it for Backchain business pages.
+- `backchain` (default, on `:root`): near-black canvas, cream text, coral accents. Use it for Backchain business pages.
 - `chris-krough`: dark slate canvas, cream text, coral accents. Use it for the personal site.
 
-To use `chris-krough`, put `data-theme="chris-krough"` (or `data-brand="chris-krough"`, as the live sites do) on `<html>`. Set it on `<html>`, not on an inner wrapper: `body` paints its background from the theme tokens, so a wrapper alone leaves a cream page behind a slate block. Never mix the two brands on one page.
+To use `chris-krough`, put `data-theme="chris-krough"` (or `data-brand="chris-krough"`, as the live sites do) on `<html>`. Set it on `<html>`, not on an inner wrapper: `body` paints its background from the theme tokens, so a wrapper alone leaves a near-black page behind a slate block. Never mix the two brands on one page.
 
 No provider or wrapper component is needed. Components only emit `ck-*` class markup, and all styling comes from the stylesheet.
 
@@ -17,7 +17,7 @@ There are no utility classes in the artifact. For your own layout glue, use inli
 
 | Family | Tokens |
 |---|---|
-| Semantic color (theme-aware: prefer these) | `--color-foundation` (page), `--color-surface`, `--color-structure` (headings and body text), `--color-muted`, `--color-accent`, `--color-accent-deep`, `--color-on-accent`, `--color-link`, `--color-link-hover`, `--color-label-accent`, `--color-border`, `--color-border-subtle` |
+| Semantic color (theme-aware: prefer these) | `--color-foundation` (page), `--color-surface`, `--color-structure` (headings and body text), `--color-muted`, `--color-accent`, `--color-accent-deep`, `--color-on-accent`, `--color-link`, `--color-link-hover`, `--color-label-accent`, `--color-error-text`, `--color-border`, `--color-border-subtle` |
 | Type | `--font-heading`, `--font-body`, `--font-mono`, `--font-brand` (Outfit: wordmark only); sizes `--text-display`, `--text-h1`...`--text-h4`, `--text-body`, `--text-sm`, `--text-xs`; `--line-height-tight`, `--line-height-normal`, `--line-height-relaxed`; `--font-weight-regular`...`--font-weight-bold` |
 | Space | `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`, `--space-xl`, `--space-2xl`, `--space-3xl` |
 | Shape and depth | `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`; `--shadow-elevation-sm`...`--shadow-elevation-xl` |

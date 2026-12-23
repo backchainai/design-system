@@ -33,8 +33,9 @@ test('theme aliases resolve to hex, and alpha aliases to rgba', () => {
   assert.equal(ck.foundation, '#2F455B');
   assert.equal(ck['border-subtle'], 'rgba(245, 240, 232, 0.1)');
   const bc = resolveTheme('backchain').color;
-  assert.equal(bc.foundation, '#F5F0E8');
-  assert.equal(bc['border-subtle'], 'rgba(65, 66, 61, 0.1)');
+  assert.equal(bc.foundation, '#0F1922');
+  assert.equal(bc.surface, '#172530');
+  assert.equal(bc['border-subtle'], 'rgba(245, 240, 232, 0.1)');
 });
 
 test('every custom property the components use is defined in each theme', () => {
@@ -65,8 +66,8 @@ test('component CSS never colors text with the decorative accent', () => {
 test('theme CSS scopes to the selector it is given', () => {
   const css = renderThemeCss('backchain', '[data-brand="backchain"]');
   assert.match(css, /^\[data-brand="backchain"\] \{/m);
-  assert.match(css, /color-scheme: light;/);
-  assert.match(css, /--color-foundation: #F5F0E8;/);
+  assert.match(css, /color-scheme: dark;/);
+  assert.match(css, /--color-foundation: #0F1922;/);
 });
 
 for (const theme of THEMES) {

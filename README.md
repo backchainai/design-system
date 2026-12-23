@@ -12,8 +12,12 @@ One design system for three surfaces: [backchain.ai](https://backchain.ai), [dev
 
 Two themes ship:
 
-- **`backchain`**: cream canvas, charcoal headings, gray body text, coral accents.
-- **`chris-krough`**: dark slate canvas, cream text, coral accents. Cards sit on slate-deep, and accent text (link hover, section labels) uses `coral-light` so it meets WCAG AA on the dark canvas. Otherwise the chromatic inverse of `backchain`: same palette, same fonts, same components.
+- **`backchain`**: near-black canvas (`night`), cream headings, silver body text, coral accents. Cards sit on `night-light`.
+- **`chris-krough`**: dark slate canvas, cream text, coral accents. Cards sit on `slate-deep`.
+
+Both are dark, and both use the same fonts and components. Accent text (link hover, section labels) is `coral-light` so it meets WCAG AA, and error messages use `error-text`, never `error`, which is too dark for either canvas.
+
+On these canvases use `backchain-wordmark-plain-cream.png`, the wordmark with a transparent background. The `-light` and `-knockout` marks are for light backgrounds.
 
 Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), loaded from Google Fonts.
 
@@ -22,7 +26,7 @@ Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), loade
 Install a tagged release straight from GitHub:
 
 ```bash
-npm install github:backchainai/design-system#v2.1.0
+npm install github:backchainai/design-system#v3.0.0
 ```
 
 Load the brand fonts from Google Fonts by placing the `GoogleFonts` component in `<head>`:
