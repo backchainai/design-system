@@ -17,7 +17,7 @@ Two themes ship:
 
 Both are dark, and both use the same fonts and components. Accent text (link hover, section labels) is `coral-light` so it meets WCAG AA, and error messages use `error-text`, never `error`, which is too dark for either canvas.
 
-On these canvases use `backchain-wordmark-plain-cream.png`, the wordmark with a transparent background. The `-light` and `-knockout` marks are for light backgrounds.
+On these canvases use a `-cream` mark, which has a transparent background: `backchain-lockup-horizontal-tagline-knockout-cream.png` (wolf, wordmark, and tagline) or `backchain-wordmark-plain-cream.png`. The `-light` marks and the other `-knockout` marks are for light backgrounds.
 
 Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), loaded from Google Fonts.
 
@@ -26,7 +26,7 @@ Fonts are Inter (text), Outfit (wordmark only), and JetBrains Mono (code), loade
 Install a tagged release straight from GitHub:
 
 ```bash
-npm install github:backchainai/design-system#v3.0.0
+npm install github:backchainai/design-system#v3.1.0
 ```
 
 Load the brand fonts from Google Fonts by placing the `GoogleFonts` component in `<head>`:

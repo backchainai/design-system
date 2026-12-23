@@ -17,7 +17,7 @@ Guidance for Claude Code in this repository.
 - `src/astro/`, `src/react/`: markup over the same `ck-*` classes. Keep the two in step: a prop or variant added to one goes in the other. Astro components ship as source (`./astro/*` export) and must not rely on Tailwind classes, since consuming sites only scan their own `src/`.
 - Fonts come from Google Fonts, never from files in this repository. `src/astro/GoogleFonts.astro` emits the preconnects and stylesheet link for sites' `<head>`; `fonts/fonts.css` is the same URL as one `@import`, for pages that link it directly (React previews). The tests hold the two URLs equal and require every `font.family` token to be requested.
 - `.design-sync/`: state for `/design-sync`. `artifact.json` names the target, `config.json` the build, `build-css.mjs` the stylesheet it publishes, `conventions.md` the usage notes shown on the artifact, `previews/` the hand-written component cards, and `NOTES.md` the quirks, including why `package.json` carries a top-level `types` field. `.design-sync/.cache/` and `.ds-sync/` are local scratch and gitignored.
-- `assets/logos/`: Backchain marks copied from `~/Documents/professional/brand/assets/backchain/` (light, dark, knockout). `backchain-wordmark-plain-cream.png` is the exception: the `-dark` wordmark with its slate background made transparent, letters unchanged. Never recolor or redraw a mark.
+- `assets/logos/`: Backchain marks copied from `~/Documents/professional/brand/assets/backchain/` (light, dark, knockout, cream). `backchain-wordmark-plain-cream.png` is the exception: the `-dark` wordmark with its slate background made transparent, letters unchanged. Never recolor or redraw a mark.
 
 ## Claude design system
 
